@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне — Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/about.js" defer></script>
+</head>
+<body>
+<header class="header" id="top">
+    <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="index.html#about">Обо мне</a><a href="index.html#services">Услуги</a><a href="index.html#projects">Проекты</a><a href="index.html#contact">Контакты</a>
+        </nav>
+        <button class="theme-toggle" type="button" id="theme-toggle" disabled title="Реализуем на лекции №9" aria-label="Переключить тему">☾</button>
+        <a class="header-cta" href="index.html#contact">Обсудить проект <span>↗</span></a>
+    </div>
+</header>
+
+<main class="container about-page">
+    <a class="button button-outline" href="index.html">← На главную</a>
+    <h1 id="page-title">Обо мне</h1>
+
+    <section id="profile" class="about-panel">
+      <h2 id="profile-title"></h2>
+      <p><span id="profession-label">Моя профессия</span>: <strong id="profile-profession"></strong></p>
+      <p>Город: <strong id="profile-city"></strong></p>
+      <p>Возраст: <strong id="profile-age"></strong></p>
+      <p>Студент: <strong id="profile-student"></strong></p>
+      <p id="profile-description"></p>
+    </section>
+
+    <section id="stats" class="about-panel">
+      <h2>Моя статистика</h2>
+      <p>Завершено проектов: <strong id="stat-completed"></strong></p>
+      <p>Новых проектов: <strong id="stat-new"></strong></p>
+      <p>Всего проектов: <strong id="stat-total"></strong></p>
+      <p>Осталось до цели: <strong id="stat-left"></strong></p>
+      <p>Часов на все проекты: <strong id="stat-hours"></strong></p>
+      <p>Среднее проектов в месяц: <strong id="stat-average"></strong></p>
+      <p>Остаток от деления на 2: <strong id="stat-remainder"></strong></p>
+      <p>Number('5') + 2: <strong id="stat-number"></strong></p>
+      <p>String(7) + 1: <strong id="stat-string"></strong></p>
+    </section>
+
+    <section id="text" class="about-panel">
+      <h2>Описание профиля</h2>
+      <p>Название проекта: <strong id="text-project"></strong></p>
+      <p>Длина имени: <strong id="text-length"></strong></p>
+      <p id="sentence-concat"></p>
+      <p id="sentence-template"></p>
+    </section>
+
+    <section id="types" class="about-panel">
+      <h2>Диагностика типов</h2>
+      <p id="type-name"></p>
+      <p id="type-age"></p>
+      <p id="type-student"></p>
+    </section>
+
+    <section id="level-block" class="lab7-block block-level">
+      <h2>Мой уровень разработчика</h2>
+      <p>Уровень: <strong id="level-result"></strong></p>
+      <p>Возрастной статус: <strong id="age-result"></strong></p>
+      <p>Статус Junior: <strong id="junior-result"></strong></p>
+    </section>
+
+    <section id="access-block" class="lab7-block block-access">
+      <h2>Доступ и стоимость услуг</h2>
+      <p>Доступ: <strong id="access-result"></strong></p>
+      <p>Исходная цена: <strong id="price-base"></strong></p>
+      <p>Скидка (%): <strong id="price-percent"></strong></p>
+      <p>Сумма скидки: <strong id="price-discount"></strong></p>
+      <p>Итоговая стоимость: <strong id="price-final"></strong></p>
+    </section>
+
+    <section id="category-block" class="lab7-block block-category">
+      <h2>Выбор категории проекта</h2>
+      <select id="projectType">
+        <option value="web">Веб-сайт</option>
+        <option value="mobile">Мобильное приложение</option>
+        <option value="game" selected>Игра</option>
+        <option value="design">UX/UI дизайн</option>
+        <option value="other">Другое</option>
+      </select>
+      <p>Категория: <strong id="category-name"></strong></p>
+      <p>Описание: <span id="category-description"></span></p>
+      <p>Пример: <span id="category-example"></span></p>
+    </section>
+
+    <section id="dev-card" class="lab7-block block-card">
+      <h2>Карточка разработчика</h2>
+      <p>Имя: <strong id="card-name"></strong></p>
+      <p>Возраст: <strong id="card-age"></strong> (<span id="card-age-status"></span>)</p>
+      <p>Проектов: <strong id="card-projects"></strong></p>
+      <p>Уровень: <strong id="card-level"></strong></p>
+      <p>Опыт: <strong id="card-experience"></strong></p>
+      <p>Junior: <strong id="card-junior"></strong></p>
+      <p>Категория: <strong id="card-category"></strong></p>
+      <p>Описание: <span id="card-category-description"></span></p>
+      <p>Пример: <span id="card-category-example"></span></p>
+      <p>Доступ: <strong id="card-access"></strong></p>
+      <p>Исходная цена: <strong id="card-price"></strong></p>
+      <p>Скидка: <strong id="card-discount"></strong></p>
+      <p>Итого: <strong id="card-final"></strong></p>
+      <p>Статус проекта: <strong id="card-project-status"></strong></p>
+    </section>
+  </main>
+<footer class="footer">
+    <div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="index.html">Наверх ↑</a></div>
+</footer>
+</body>
+</html>
