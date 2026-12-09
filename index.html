@@ -194,8 +194,14 @@
         </div>
 
         <!-- Фильтр категорий -->
-        <div class="portfolio-controls" aria-label="Фильтры проектов">
+        <div class="search-box">
+           <label for="project-search" class="search-label">Поиск:</label>
+            <input type="search" id="project-search" class="search-input"
+                   placeholder="Введите название проекта" aria-label="Поиск проектов по названию">
+            <button type="button" id="clear-search"  aria-label="Очистить поиск">✖</button>
+        </div>
 
+        <div class="portfolio-controls" aria-label="Фильтры проектов">
             <div class="portfolio-filters" id="project-filters">
                 <button type="button" class="category is-selected"
                         data-category="all">Все</button>
@@ -209,6 +215,7 @@
                 <button type="button" class="category"
                         data-category="app">Приложения</button>
             </div>
+        
 
             <!-- Фильтр технологий -->
              <select id="tech" class="filter-select" aria-label="Фильтр по технологиям">
