@@ -689,6 +689,7 @@ let category = "all";
 let technology = "all";
 let sortBy = "default";
 let limit = 4;
+let query = "";
 
 function updateCounter(count) {
     const counter = document.getElementById("count");
@@ -758,4 +759,24 @@ showMoreBtn.addEventListener("click", showMore);
 
 
 updateProjects();
+
+
+
+//13//
+const searchInput = document.getElementById("project-search1");
+const clearSearchBtn = document.getElementById("clear-search1");
+
+searchInput.addEventListener("input",()=> {
+  query = searchInput.value;
+  limit = 4;
+  updateProjects();
+});
+
+clearSearchBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  query = "";
+  limit = 4;
+  updateProjects();
+  searchInput.focus();
+});
 

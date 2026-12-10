@@ -197,7 +197,11 @@
             </p>
         </div>
 
-
+         <div class="project-search">
+            <label for="project-search1">Поиск проектов:</label>
+            <input type="text" id="project-search1" placeholder="Введите название проекта...">
+            <button type="button" id="clear-search1" aria-label="Очистить поиск">✖</button>
+         </div>
 
         <div class="portfolio-controls" aria-label="Фильтры проектов">
 
@@ -215,7 +219,8 @@
                         data-category="app">Приложения</button>
             </div>
 
-         
+        </div>
+        <div>
              <select id="tech" class="filter-select" aria-label="Фильтр по технологиям">
                 <option value="all">Все технологии</option>
                 <option value="HTML">HTML</option>
@@ -232,7 +237,7 @@
   <option value="rating-desc">По рейтингу</option>
   <option value="year-desc">По году</option>
 </select>
-
+         </div>
      
         <div class="projects-grid" id="projects-list"></div>
 

@@ -1861,3 +1861,22 @@ body.dark .category.is-selected {
     color: #fff;
     border-color: var(--accent);
 }
+
+.project-search {
+    padding: .85rem 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin:auto;
+    margin-bottom:1.5rem;
+}
+
+#project-search1 {
+    width: 100%;
+    max-width: 20rem;
+    min-width: 15rem;
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    padding: .85rem 1rem;
+    background: #fafaff;
+}
+
