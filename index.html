@@ -197,11 +197,13 @@
             </p>
         </div>
 
+
          <div class="project-search">
             <label for="project-search1">Поиск проектов:</label>
             <input type="text" id="project-search1" placeholder="Введите название проекта...">
             <button type="button" id="clear-search1" aria-label="Очистить поиск">✖</button>
          </div>
+
 
         <div class="portfolio-controls" aria-label="Фильтры проектов">
 
@@ -217,27 +219,25 @@
 
                 <button type="button" class="category"
                         data-category="app">Приложения</button>
-            </div>
 
-        </div>
-        <div>
-             <select id="tech" class="filter-select" aria-label="Фильтр по технологиям">
+                <select id="tech" class="filter-select" aria-label="Фильтр по технологиям">
                 <option value="all">Все технологии</option>
                 <option value="HTML">HTML</option>
                 <option value="CSS">CSS</option>
                 <option value="JavaScript">JavaScript</option>
                 <option value="React">React</option>
             </select>
-
-            
-           <select id="sort" class="filter-select" aria-label="Сортировка проектов">
+            <select id="sort" class="filter-select" aria-label="Сортировка проектов">
   <option value="default">По умолчанию</option>
   <option value="name-asc">Название: A-Z</option>
   <option value="name-desc">Название: Z-A</option>
   <option value="rating-desc">По рейтингу</option>
   <option value="year-desc">По году</option>
 </select>
-         </div>
+
+            </div>
+
+        </div>
      
         <div class="projects-grid" id="projects-list"></div>
 
@@ -266,9 +266,7 @@
                     <h2>Мой путь <em>в цифрах.</em></h2>
                 </div>
 
-                <p class="section-intro">
-                    На лекции №7 добавим сюда значения через JavaScript.
-                </p>
+            
             </div>
 
             <div class="stats-grid">
@@ -298,9 +296,7 @@
                 <h2>Частые <em>вопросы.</em></h2>
             </div>
 
-            <p class="section-intro">
-                На лекции №11 сделаем вопросы раскрывающимися с помощью DOM и событий.
-            </p>
+        
         </div>
 
         <div class="faq-list">
@@ -393,7 +389,7 @@
             <div class="greeting-input">
                 <label for="visitor-name">Как вас зовут?</label>
                 <div>
-                    <input id="visitor-name" type="text" placeholder="Введите имя" disabled>
+                    <input id="visitor-name" type="text" placeholder="Введите имя" >
                     <button type="button" id="greet-button"
                             class="button button-primary">
                         Поздороваться ↗
@@ -416,7 +412,7 @@
                     На лекции №10 добавим проверку имени, email, телефона и сообщения,
                     в том числе через RegExp.
                 </p>
-
+            
                 <a href="mailto:hello@example.com" class="contact-email">
                     hello@example.com ↗
                 </a>
@@ -446,9 +442,7 @@
                     Отправить сообщение ↗
                 </button>
 
-                <p class="form-note">
-                    Пока кнопка отключена. Проверку и обработчик submit студенты добавят на лекции №10.
-                </p>
+            
 
                 <p id="form-feedback" aria-live="polite"></p>
             </form>

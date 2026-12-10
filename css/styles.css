@@ -1742,7 +1742,7 @@ body.dark #empty-state {
     padding: .85rem 1rem;
     background: #fafaff;
     font-weight: 700;
-    color: var(--ink);
+    color: rgb(120, 119, 119);
 }
 
 .project-image-wrapper {
