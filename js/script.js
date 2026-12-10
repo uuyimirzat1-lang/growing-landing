@@ -298,18 +298,6 @@ function createServiceCard(service, index) {
   card.appendChild(description);
   card.appendChild(arrow);
 
-  // ЗАДАНИЕ 14: Кнопка Заказать
-  const orderBtn = document.createElement("button");
-  orderBtn.type = "button";
-  orderBtn.classList.add("order-btn");
-  orderBtn.textContent = "Заказать";
-
-  // Привязываем услугу к select: 0=Лендинг, 1=Магазин, 2=Приложение, 3=Дизайн
-  const serviceValues = ["landing", "shop", "app", "design"];
-  orderBtn.dataset.service = serviceValues[index] || "landing";
-
-  card.appendChild(orderBtn);
-
   return card;
 }
 
@@ -701,7 +689,6 @@ let category = "all";
 let technology = "all";
 let sortBy = "default";
 let limit = 4;
-let query = "";
 
 function updateCounter(count) {
     const counter = document.getElementById("count");
@@ -725,22 +712,11 @@ limit += 4;
 updateProjects();
 }
 
-function searchProjects(projectsArray, query = "") {
-  query = query.trim().toLowerCase();
-  return projectsArray.filter(project =>
-    project.title.toLowerCase().includes(query) ||
-    project.description.toLowerCase().includes(query) ||
-    project.technologies.some(tech =>
-      tech.toLowerCase().includes(query))
-  );
-}
-
 
 function updateProjects() {
 let result = projects;
 result = filterProjects(result, category);
 result = filterByTechnology(result, technology);
-result = searchProjects(result, query);
 result = sortProjects(result, sortBy);
 renderProjects(result, limit);
 updateCounter(result.length);
@@ -783,137 +759,3 @@ showMoreBtn.addEventListener("click", showMore);
 
 updateProjects();
 
-//13//
-const searchInput = document.querySelector("#project-search");
-const clearSearchBtn = document.querySelector("#clear-search");
-
-searchInput.addEventListener("input", () => {
-  query = searchInput.value.trim();
-  limit = 4;
-  updateProjects();
-});
-
-clearSearchBtn.addEventListener("click", () => {
-  searchInput.value = "";
-  query = "";
-  limit = 4;
-  updateProjects();
-  searchInput.focus();
-});
-
-
-// ===== ЛАБА 13: ЗАДАНИЯ 6-14 - ФОРМА =====
-const form = document.querySelector("#contact-form");
-const nameInput = document.querySelector("#contact-name");
-const emailInput = document.querySelector("#contact-email");
-const phoneInput = document.querySelector("#contact-phone");
-const serviceInput = document.querySelector("#contact-service");
-const messageInput = document.querySelector("#contact-message");
-const agreeInput = document.querySelector("#contact-agreement");
-const nameError = document.querySelector("#name-error");
-const emailError = document.querySelector("#email-error");
-const phoneError = document.querySelector("#phone-error");
-const serviceError = document.querySelector("#service-error");
-const messageError = document.querySelector("#message-error");
-const agreeError = document.querySelector("#agreement-error");
-const msgCount = document.querySelector("#message-count");
-const formFeedback = document.querySelector("#form-feedback");
-
-const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
-const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const phoneRe = /^\+996\d{9}$/;
-
-function showResult(input, error, message) {
-  error.textContent = message;
-  input.classList.toggle("invalid", message !== "");
-  input.classList.toggle("valid", message === "");
-  input.setAttribute("aria-invalid", String(message !== ""));
-  return message === "";
-}
-// ЗАДАНИЕ 8: Имя
-function validateName() {
-  const v = nameInput.value.trim();
-  let m = "";
-  if (v.length < 2 || v.length > 50) m = "Имя должно быть от 2 до 50 символов";
-  else if (!nameRe.test(v)) m = "Только буквы, пробел и дефис";
-  return showResult(nameInput, nameError, m);
-}
-// ЗАДАНИЕ 9: Email
-function validateEmail() {
-  return showResult(emailInput, emailError, emailRe.test(emailInput.value.trim()) ? "" : "Введите корректный email");
-}
-// ЗАДАНИЕ 10: Телефон
-function validatePhone() {
-  const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
-  return showResult(phoneInput, phoneError, phoneRe.test(phone) ? "" : "Введите номер +996 (XXX) XXX-XXX");
-}
-// ЗАДАНИЕ 12: Услуга и сообщение
-function validateService() {
-  return showResult(serviceInput, serviceError, serviceInput.value ? "" : "Выберите услугу");
-}
-function validateMessage() {
-  const v = messageInput.value.trim();
-  return showResult(messageInput, messageError, (v.length >= 10 && v.length <= 500) ? "" : "Сообщение от 10 до 500 символов");
-}
-function validateAgreement() {
-  agreeError.textContent = agreeInput.checked ? "" : "Подтвердите согласие";
-  return agreeInput.checked;
-}
-// ЗАДАНИЕ 11: Маска телефона
-phoneInput.addEventListener("input", () => {
-  let digits = phoneInput.value.replace(/\D/g, "");
-  if (digits.startsWith("996")) digits = digits.slice(3);
-  if (digits.startsWith("0")) digits = digits.slice(1);
-  digits = digits.slice(0, 9);
-  let result = digits ? `+996 (${digits.slice(0, 3)}` : "";
-  if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
-  if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
-  phoneInput.value = result;
-  validatePhone();
-});
-// ЗАДАНИЕ 12: Счётчик
-messageInput.addEventListener("input", () => {
-  msgCount.textContent = `${messageInput.value.length} / 500`;
-  validateMessage();
-});
-nameInput.addEventListener("input", validateName);
-emailInput.addEventListener("input", validateEmail);
-serviceInput.addEventListener("change", validateService);
-agreeInput.addEventListener("change", validateAgreement);
-
-// ЗАДАНИЕ 7 + 13: Отправка
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const a = validateName(), b = validateEmail();
-  const c = validatePhone(), e = validateService();
-  const f = validateMessage(), g = validateAgreement();
-  if (!(a && b && c && e && f && g)) return;
-  const data = Object.fromEntries(new FormData(form));
-  console.log(data);
-  formFeedback.textContent = "Сообщение успешно отправлено! Мы свяжемся с вами.";
-  form.reset();
-  msgCount.textContent = "0 / 500";
-  [nameInput, emailInput, phoneInput, serviceInput, messageInput].forEach(i => i.classList.remove("valid", "invalid"));
-  [nameError, emailError, phoneError, serviceError, messageError, agreeError].forEach(el => el.textContent = "");
-});
-
-
-// ЗАДАНИЕ 14: Кнопки Заказать - добавляем к готовым карточкам
-const serviceValues = ["landing", "shop", "app", "design"];
-document.querySelectorAll(".service-card").forEach((card, index) => {
-  // Чтобы не было дублей, если уже есть кнопка - не добавляем
-  if (card.querySelector(".order-btn")) return;
-  const orderBtn = document.createElement("button");
-  orderBtn.type = "button";
-  orderBtn.classList.add("order-btn");
-  orderBtn.textContent = "Заказать";
-  orderBtn.dataset.service = serviceValues[index] || "landing";
-  card.appendChild(orderBtn);
-});
-// ЗАДАНИЕ 14: Кнопки Заказать
-document.querySelectorAll(".order-btn").forEach(btn => btn.addEventListener("click", () => {
-  serviceInput.value = btn.dataset.service;
-  validateService();
-  document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
-  nameInput.focus();
-}));

@@ -39,7 +39,7 @@
 
 <main>
 
-    <!-- HERO -->
+
     <section class="hero container" aria-labelledby="hero-title">
         <div class="hero-copy">
             <div class="eyebrow">
@@ -99,7 +99,8 @@
         </div>
     </section>
 
-    <!-- TECHNOLOGIES -->
+
+
     <section class="ticker" aria-label="Технологии">
         <div class="container ticker-inner">
             <span>HTML5</span><span class="ticker-star">✳</span>
@@ -110,7 +111,8 @@
         </div>
     </section>
 
-    <!-- ABOUT -->
+
+
     <section class="section container about" id="about">
         <div class="section-heading">
             <div>
@@ -138,16 +140,12 @@
                     <span id="developer-email"></span>
                 </p>
 
-
                 <p>Навыков: <strong id="skills-count"></strong></p>
                 <div class="pill-row" id="skills-list"></div>
 
                 <a class="button button-outline about-more" href="about.html">
-                    Подробнее обо мне 1 <span>↗</span>
+                    Подробнее обо мне <span>↗</span>
                 </a>
-
-
-
             </div>
 
             <aside class="learning-panel">
@@ -165,7 +163,8 @@
         </div>
     </section>
 
-    <!-- SERVICES -->
+  
+
     <section class="section section-soft" id="services">
         <div class="container">
             <div class="section-heading">
@@ -183,7 +182,8 @@
         </div>
     </section>
 
-    <!-- PROJECTS -->
+
+
     <section class="section container" id="projects">
         <div class="section-heading">
             <div>
@@ -197,15 +197,10 @@
             </p>
         </div>
 
-        <!-- Фильтр категорий -->
-        <div class="search-box">
-           <label for="project-search" class="search-label">Поиск:</label>
-            <input type="search" id="project-search" class="search-input"
-                   placeholder="Введите название проекта" aria-label="Поиск проектов по названию">
-            <button type="button" id="clear-search"  aria-label="Очистить поиск">✖</button>
-        </div>
+
 
         <div class="portfolio-controls" aria-label="Фильтры проектов">
+
             <div class="portfolio-filters" id="project-filters">
                 <button type="button" class="category is-selected"
                         data-category="all">Все</button>
@@ -219,9 +214,8 @@
                 <button type="button" class="category"
                         data-category="app">Приложения</button>
             </div>
-        
 
-            <!-- Фильтр технологий -->
+         
              <select id="tech" class="filter-select" aria-label="Фильтр по технологиям">
                 <option value="all">Все технологии</option>
                 <option value="HTML">HTML</option>
@@ -230,7 +224,7 @@
                 <option value="React">React</option>
             </select>
 
-            <!-- Сортировка -->
+            
            <select id="sort" class="filter-select" aria-label="Сортировка проектов">
   <option value="default">По умолчанию</option>
   <option value="name-asc">Название: A-Z</option>
@@ -239,27 +233,26 @@
   <option value="year-desc">По году</option>
 </select>
 
-        <!-- Сюда JavaScript будет добавлять карточки -->
+     
         <div class="projects-grid" id="projects-list"></div>
 
-        <!-- Пустое состояние -->
+   
         <div id="empty-state" class="hidden">
             <p>Проекты не найдены.</p>
         </div>
 
-        <!-- Счётчик -->
         <p class="projects-count">
             Найдено проектов: <span id="count">0</span>
         </p>
 
-        <!-- Показать ещё -->
+      
         <button type="button" id="show-more">
             Показать ещё
         </button>
 
     </section>
 
-    <!-- STATISTICS -->
+   
     <section class="section section-soft" id="statistics">
         <div class="container">
             <div class="section-heading">
@@ -292,7 +285,7 @@
         </div>
     </section>
 
-    <!-- FAQ -->
+
     <section class="section container" id="faq">
         <div class="section-heading">
             <div>
@@ -344,7 +337,7 @@
         </div>
     </section>
 
-    <!-- REVIEWS -->
+    
     <section class="section section-soft" id="reviews">
         <div class="container">
             <div class="section-heading">
@@ -381,7 +374,7 @@
         </div>
     </section>
 
-    <!-- GREETING -->
+
     <section class="section container greeting-section" id="greeting-section">
         <div class="greeting-card">
             <div>
@@ -397,7 +390,7 @@
                 <div>
                     <input id="visitor-name" type="text" placeholder="Введите имя" disabled>
                     <button type="button" id="greet-button"
-                            class="button button-primary" disabled>
+                            class="button button-primary">
                         Поздороваться ↗
                     </button>
                 </div>
@@ -406,7 +399,7 @@
         </div>
     </section>
 
-    <!-- CONTACTS -->
+
     <section class="section contact-section" id="contact">
         <div class="container contact-grid">
             <div>
@@ -443,7 +436,7 @@
                           placeholder="Расскажите о проекте"></textarea>
                 <small class="field-error" id="message-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit" disabled
+                <button class="button button-primary" type="submit" 
                         title="Активируем на лекции №10">
                     Отправить сообщение ↗
                 </button>
@@ -459,7 +452,7 @@
 
 </main>
 
-<!-- FOOTER -->
+
 <footer class="footer">
     <div class="container footer-inner">
         <a class="brand" href="#top">
