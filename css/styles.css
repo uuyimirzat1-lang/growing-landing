@@ -1742,7 +1742,7 @@ body.dark #empty-state {
     padding: .85rem 1rem;
     background: #fafaff;
     font-weight: 700;
-    color: rgb(120, 119, 119);
+    color: rgb(58, 58, 58);
 }
 
 .project-image-wrapper {
@@ -1880,3 +1880,196 @@ body.dark .category.is-selected {
     background: #fafaff;
 }
 
+/* ===== CONTACT FORM - ПОЛНЫЙ СТИЛЬ ===== */
+.contact-form {
+  max-width: 620px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #f4f5ff;
+  border: 1px solid #d9d9e3;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+  color: #222;
+  box-sizing: border-box;
+}
+
+/* Поле */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+.form-field .red,
+.form-field .req {
+  color: #ff4d4d;
+  margin-left: 2px;
+}
+
+/* Инпуты, селект, textarea */
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="tel"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid #d9d9e3;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #222;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #7a8cff;
+  box-shadow: 0 0 0 4px rgba(122,140,255,0.15);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #9a9aab;
+}
+
+/* Селект */
+.form-field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+/* Текстовое поле */
+.form-field textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+/* Счётчик + ошибка */
+.massege-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.message-counter,
+.message-counter span {
+  font-size: 13px;
+  color: #777;
+}
+
+.field-error {
+  color: #ff4d4d;
+  font-size: 13px;
+  min-height: 16px;
+}
+
+/* Ошибка в поле - красная рамка */
+.form-field input.is-invalid,
+.form-field select.is-invalid,
+.form-field textarea.is-invalid {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 0 4px rgba(255,77,77,0.12);
+}
+
+/* Чекбокс */
+.checkbox-label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #222;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: #6a7cff;
+  cursor: pointer;
+}
+
+/* Кнопка */
+.contact-form .button-primary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: #6a7cff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.contact-form .button-primary:hover {
+  background: #5566e8;
+  transform: translateY(-1px);
+}
+
+.contact-form .button-primary:active {
+  transform: translateY(0);
+}
+
+.contact-form .button-primary:disabled {
+  background: #b9beff;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Подписи под формой */
+.form-note {
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.form-feedback {
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 20px;
+  margin: 0;
+}
+
+.form-feedback.success {
+  color: #1a9e4b;
+}
+
+.form-feedback.error {
+  color: #ff4d4d;
+}
+
+/* На телефоне */
+@media (max-width: 600px) {
+  .contact-form {
+    padding: 20px;
+    margin: 20px 12px;
+    border-radius: 16px;
+  }
+}

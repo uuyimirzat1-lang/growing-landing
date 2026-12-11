@@ -418,34 +418,82 @@
                 </a>
             </div>
 
-            <form class="contact-form" id="contact-form">
-                <label for="contact-name">Ваше имя</label>
-                <input id="contact-name" name="name" type="text" placeholder="Как вас зовут?">
-                <small class="field-error" id="name-error" aria-live="polite"></small>
+            <form class="contact-form" id="contact-form" novalidate>
+                <div class="form-field">
+                    <label for="contact-name">Ваше имя<span class="red" aria-hidden="true">*</span></label>
+                    <input id="contact-name" name="name" type="text" placeholder="Как вас зовут?"
+                    autocomplete="name" required>
+                    <small class="field-error" id="name-error" aria-live="polite"></small>
+                </div>
 
-                <label for="contact-email">Email</label>
-                <input id="contact-email" name="email" type="email" placeholder="example@mail.com">
-                <small class="field-error" id="email-error" aria-live="polite"></small>
+                <div class="form-field">
+                    <label for="contact-email">Email <span class="red" aria-hidden="true">*</span></label>
+                    <input id="contact-email" name="email" type="email" placeholder="example@mail.com"
+                    autocomplete="email">
+                    <small class="field-error" id="email-error" aria-live="polite"></small>
+                </div>
 
-                <label for="contact-phone">Телефон (+996)</label>
-                <input id="contact-phone" name="phone" type="tel"
-                       placeholder="+996700123456" autocomplete="tel">
-                <small class="field-error" id="phone-error" aria-live="polite"></small>
+                <div class="form-field">
+                    <label for="contact-phone">Телефон (+996) <span class="red" aria-hidden="true">*</span></label>
+                    <input id="contact-phone" name="phone" type="tel"
+                           placeholder="+996700123456" autocomplete="tel" required>
+                    <small class="field-error" id="phone-error" aria-live="polite"></small>
+                </div>
 
-                <label for="contact-message">Сообщение</label>
-                <textarea id="contact-message" name="message" rows="4"
-                          placeholder="Расскажите о проекте"></textarea>
-                <small class="field-error" id="message-error" aria-live="polite"></small>
+                <div class="form-field">
 
-                <button class="button button-primary" type="submit" 
-                        title="Активируем на лекции №10">
-                    Отправить сообщение ↗
-                </button>
+<label for="contact-service">Услуга <span class="req" aria-hidden="true">*</span></label>
 
-            
+<select id="contact-service" name="service" required>
 
-                <p id="form-feedback" aria-live="polite"></p>
-            </form>
+<option value="">Выберите услугу</option>
+
+<option value="landing">Лендинги</option>
+
+<option value="responsive">Адаптивная вёрстка</option>
+
+<option value="interactive">Интерактивность</option>
+
+<option value="webapp">Веб-приложения</option>
+
+</select>
+
+<small class="field-error" id="service-error" aria-live="polite"></small>
+
+</div>
+                <div class="form-field">
+                    <label for="contact-message">Сообщение <span class="red" aria-hidden="true">*</span></label>
+                    <textarea id="contact-message" name="message" rows="4" maxlength="500"
+                              placeholder="Расскажите о проекте (10-500 символов) "></textarea>
+                    <div class="message-meta">
+                        <small class="field-error" id="message-error" aria-live="polite"></small>
+                       <span class="message-counter"><span id="message-length">0</span> / 500</span>
+                    </div>
+                </div>
+
+                <div class="form-field">
+
+<label class="checkbox-label" for="contact-agree">
+
+<input id="contact-agree" name="agree" type="checkbox" required>
+
+Я согласен (на) на обработку данных
+
+</label>
+
+<small class="field-error" id="agree-error" aria-live="polite"></small>
+
+</div>
+
+<button class="button button-primary" type="submit">Отправить сообщение></button>
+
+<p class="form-note">Данные проверяются в браузере и никуда не отправляются: сервера нет, заявка
+
+обрабатывается локально.</p>
+
+<p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+
+</form>
         </div>
     </section>
 
