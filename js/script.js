@@ -824,4 +824,18 @@ categoryBtns.forEach(btn => {
 });
 
 
+const contactForm = document.getElementById("contact-form");
+const agreeInput = document.getElementById("contact-agree");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(contactForm));
+  data.name = data.name.trim();
+  data.email = data.email.trim();
+  data.message = data.message.trim();
+  data.phone = data.phone.replace(/[\s()-]/g, "");
+  data.agree = data.agree === "on";
+  console.log("Данные формы:", data);
+  console.log("Согласие на обработку данных:", agreeInput.checked);
+});
 
