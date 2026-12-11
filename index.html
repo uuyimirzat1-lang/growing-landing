@@ -95,7 +95,7 @@
             </div>
 
             <div class="floating-chip chip-top">✦ <span>Creative developer</span></div>
-            <div class="floating-chip chip-bottom">⚡ <span>Learning by building</span></div>
+            <div class="floating-chip chip-bottom">⚡️ <span>Learning by building</span></div>
         </div>
     </section>
 
@@ -103,10 +103,10 @@
 
     <section class="ticker" aria-label="Технологии">
         <div class="container ticker-inner">
-            <span>HTML5</span><span class="ticker-star">✳</span>
-            <span>CSS3</span><span class="ticker-star">✳</span>
-            <span>RESPONSIVE</span><span class="ticker-star">✳</span>
-            <span>GRID & FLEX</span><span class="ticker-star">✳</span>
+            <span>HTML5</span><span class="ticker-star">✳️</span>
+            <span>CSS3</span><span class="ticker-star">✳️</span>
+            <span>RESPONSIVE</span><span class="ticker-star">✳️</span>
+            <span>GRID & FLEX</span><span class="ticker-star">✳️</span>
             <span>JAVASCRIPT SOON</span>
         </div>
     </section>
@@ -128,7 +128,7 @@
 
         <div class="about-grid">
             <div class="about-panel">
-                <div class="panel-icon">✳</div>
+                <div class="panel-icon">✳️</div>
                 <h3>Учусь через практику</h3>
                 <p>
                     Каждую неделю добавляю новую возможность:
@@ -136,7 +136,7 @@
                 </p>
 
                 <p class="about-contacts">
-                    📍 <span id="developer-city"></span> · ✉
+                    📍 <span id="developer-city"></span> · ✉️
                     <span id="developer-email"></span>
                 </p>
 
@@ -144,7 +144,7 @@
                 <div class="pill-row" id="skills-list"></div>
 
                 <a class="button button-outline about-more" href="about.html">
-                    Подробнее обо мне <span>↗</span>
+                    Подробнее обо мне <span>↗️</span>
                 </a>
             </div>
 
@@ -201,7 +201,7 @@
          <div class="project-search">
             <label for="project-search1">Поиск проектов:</label>
             <input type="text" id="project-search1" placeholder="Введите название проекта...">
-            <button type="button" id="clear-search1" aria-label="Очистить поиск">✖</button>
+            <button type="button" id="clear-search1" aria-label="Очистить поиск">✖️</button>
          </div>
 
 
@@ -408,92 +408,74 @@
                 <h2>Есть идея?<br><em>Давайте обсудим.</em></h2>
 
                 <p>
-                    Контактная форма пока демонстрационная.
-                    На лекции №10 добавим проверку имени, email, телефона и сообщения,
-                    в том числе через RegExp.
+                    Заполните форму: имя, email, телефон (+996), услугу и сообщение.
+                    Все поля проверяются с помощью регулярных выражений.
                 </p>
             
                 <a href="mailto:hello@example.com" class="contact-email">
-                    hello@example.com ↗
+                    hello@example.com ↗️
                 </a>
             </div>
 
             <form class="contact-form" id="contact-form" novalidate>
                 <div class="form-field">
-                    <label for="contact-name">Ваше имя<span class="red" aria-hidden="true">*</span></label>
+                    <label for="contact-name">Ваше имя <span class="red" aria-hidden="true">*</span></label>
                     <input id="contact-name" name="name" type="text" placeholder="Как вас зовут?"
-                    autocomplete="name" required>
+                           autocomplete="name" required>
                     <small class="field-error" id="name-error" aria-live="polite"></small>
                 </div>
 
                 <div class="form-field">
                     <label for="contact-email">Email <span class="red" aria-hidden="true">*</span></label>
                     <input id="contact-email" name="email" type="email" placeholder="example@mail.com"
-                    autocomplete="email">
+                           autocomplete="email" required>
                     <small class="field-error" id="email-error" aria-live="polite"></small>
                 </div>
 
                 <div class="form-field">
                     <label for="contact-phone">Телефон (+996) <span class="red" aria-hidden="true">*</span></label>
-                    <input id="contact-phone" name="phone" type="tel"
-                           placeholder="+996700123456" autocomplete="tel" required>
+                    <input id="contact-phone" name="phone" type="tel" placeholder="+996 (700) 123-456"
+                           autocomplete="tel" inputmode="tel" required>
                     <small class="field-error" id="phone-error" aria-live="polite"></small>
                 </div>
 
                 <div class="form-field">
+                    <label for="contact-service">Услуга <span class="red" aria-hidden="true">*</span></label>
+                    <select id="contact-service" name="service" required>
+                        <option value="">Выберите услугу</option>
+                        <option value="landing">Лендинги</option>
+                        <option value="responsive">Адаптивная вёрстка</option>
+                        <option value="interactive">Интерактивность</option>
+                        <option value="webapp">Веб-приложения</option>
+                    </select>
+                    <small class="field-error" id="service-error" aria-live="polite"></small>
+                </div>
 
-<label for="contact-service">Услуга <span class="req" aria-hidden="true">*</span></label>
-
-<select id="contact-service" name="service" required>
-
-<option value="">Выберите услугу</option>
-
-<option value="landing">Лендинги</option>
-
-<option value="responsive">Адаптивная вёрстка</option>
-
-<option value="interactive">Интерактивность</option>
-
-<option value="webapp">Веб-приложения</option>
-
-</select>
-
-<small class="field-error" id="service-error" aria-live="polite"></small>
-
-</div>
                 <div class="form-field">
                     <label for="contact-message">Сообщение <span class="red" aria-hidden="true">*</span></label>
                     <textarea id="contact-message" name="message" rows="4" maxlength="500"
-                              placeholder="Расскажите о проекте (10-500 символов) "></textarea>
+                              placeholder="Расскажите о проекте (10–500 символов)" required></textarea>
                     <div class="message-meta">
                         <small class="field-error" id="message-error" aria-live="polite"></small>
-                       <span class="message-counter"><span id="message-length">0</span> / 500</span>
+                        <span class="message-counter"><span id="message-length">0</span> / 500</span>
                     </div>
                 </div>
 
                 <div class="form-field">
+                    <label class="checkbox-label" for="contact-agree">
+                        <input id="contact-agree" name="agree" type="checkbox" required>
+                        Я согласен(на) на обработку данных
+                    </label>
+                    <small class="field-error" id="agree-error" aria-live="polite"></small>
+                </div>
 
-<label class="checkbox-label" for="contact-agree">
+                <button class="button button-primary" type="submit">Отправить сообщение ↗️</button>
 
-<input id="contact-agree" name="agree" type="checkbox" required>
+                <p class="form-note">Данные проверяются в браузере и никуда не отправляются: сервера нет, заявка
+                    обрабатывается локально.</p>
 
-Я согласен (на) на обработку данных
-
-</label>
-
-<small class="field-error" id="agree-error" aria-live="polite"></small>
-
-</div>
-
-<button class="button button-primary" type="submit">Отправить сообщение></button>
-
-<p class="form-note">Данные проверяются в браузере и никуда не отправляются: сервера нет, заявка
-
-обрабатывается локально.</p>
-
-<p id="form-feedback" class="form-feedback" aria-live="polite"></p>
-
-</form>
+                <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 

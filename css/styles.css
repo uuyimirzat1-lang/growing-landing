@@ -1964,7 +1964,7 @@ body.dark .category.is-selected {
 }
 
 /* Счётчик + ошибка */
-.massege-meta {
+.message-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2072,4 +2072,129 @@ body.dark .category.is-selected {
     margin: 20px 12px;
     border-radius: 16px;
   }
+}
+/* ===== Лабораторная №13: дополнения ===== */
+
+/* Поле поиска и кнопка очистки в одну строку */
+.project-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+#clear-search1 {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    border-radius: .7rem;
+    padding: .85rem 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#clear-search1:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+#project-search1:focus-visible, #clear-search1:focus-visible {
+    outline: 2px solid #b6a3ff;
+    outline-offset: 2px;
+}
+
+/* Верно заполненное поле */
+.form-field input.is-valid,
+.form-field select.is-valid,
+.form-field textarea.is-valid {
+    border-color: #22b573;
+    box-shadow: 0 0 0 4px rgba(34, 181, 115, 0.12);
+}
+
+.form-field input[type="checkbox"].is-invalid {
+    outline: 2px solid #ff4d4d;
+}
+
+/* Ошибка понятна и без цвета: добавляем значок.
+   Резервируем место, чтобы форма не «прыгала» при проверке. */
+.form-field .field-error {
+    min-height: 1.2rem;
+    line-height: 1.2rem;
+}
+
+.field-error:not(:empty)::before {
+    content: "⚠ ";
+}
+
+.message-meta {
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.message-counter {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* Кнопка «Заказать» в карточке услуги */
+.order-btn {
+    margin-top: .4rem;
+    padding: .6rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: .65rem;
+    background: transparent;
+    color: var(--accent);
+    font-size: .85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.order-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.order-btn:focus-visible {
+    outline: 2px solid #b6a3ff;
+    outline-offset: 2px;
+}
+
+@media (max-width: 34rem) {
+    .message-meta {
+        flex-direction: column;
+        gap: .3rem;
+    }
+}
+
+/* Сообщение под формой: перебивает общий цвет текста в тёмной секции контактов */
+.contact-form .form-feedback.success {
+    color: #1a9e4b;
+}
+
+.contact-form .form-feedback.error {
+    color: #e03131;
+}
+
+.contact-form .form-note {
+    color: #6b6b7b;
+}
+
+/* Телефон: поле приветствия не должно вылезать за экран */
+.greeting-input input {
+    min-width: 0;
+}
+
+.greeting-input > div {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 48rem) {
+    .greeting-card {
+        grid-template-columns: 1fr;
+    }
+
+    .greeting-card > * {
+        min-width: 0;
+    }
 }
