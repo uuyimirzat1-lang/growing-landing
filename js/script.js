@@ -780,3 +780,48 @@ clearSearchBtn.addEventListener("click", () => {
   searchInput.focus();
 });
 
+
+
+function searchProjects(projects,query = "") {
+  query = query.trim().toLowerCase();
+  if (query === "") {
+    return projects;
+  }
+  return projects.filter(
+    (project) =>
+    project.title.toLowerCase().includes(query) ||
+    project.description.toLowerCase().includes(query)||
+    project.technologies.some((tech) => tech.toLowerCase().includes(query))
+  );
+}
+
+
+function updateProjects() {
+  let result = projects;
+  result = filterProjects(result, category);
+  result = filterByTechnology(result, technology);
+  result = searchProjects(result, query);
+  result = sortProjects(result, sortBy);
+  renderProjects(result, limit);
+  updateCounter(result.length);
+  updateEmptyState(result);
+}
+
+searchInput.addEventListener("input", () => {
+  query = searchInput.value;
+  limit = 4;
+  updateProjects();
+});
+
+categoryBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    categoryBtns.forEach(b => b.classList.remove("is-selected"));
+    btn.classList.add("is-selected");
+    category = btn.dataset.category;
+    limit = 4;
+    updateProjects();
+  });
+});
+
+
+
