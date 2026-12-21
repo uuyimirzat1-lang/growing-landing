@@ -220,6 +220,11 @@
                 <button type="button" class="category"
                         data-category="app">Приложения</button>
 
+                <button type="button" class="favorites-filter" id="favorites-filter"
+                        aria-pressed="false">
+                    ♥ Избранное (<span id="favorites-count">0</span>)
+                </button>
+
                 <select id="tech" class="filter-select" aria-label="Фильтр по технологиям">
                 <option value="all">Все технологии</option>
                 <option value="HTML">HTML</option>
@@ -349,6 +354,7 @@
                 <p class="section-intro"></p>
             </div>
 
+            <div class="reviews-slider">
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
 
@@ -371,6 +377,7 @@
                     <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
                     <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -469,7 +476,11 @@
                     <small class="field-error" id="agree-error" aria-live="polite"></small>
                 </div>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗️</button>
+                <button class="button button-primary" id="send-btn" type="submit">Отправить сообщение ↗️</button>
+
+                <div id="form-status" role="status" hidden>
+                    <span class="spinner" hidden></span><span id="status-text"></span>
+                </div>
 
                 <p class="form-note">Данные проверяются в браузере и никуда не отправляются: сервера нет, заявка
                     обрабатывается локально.</p>
@@ -488,7 +499,7 @@
             <span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev
         </a>
 
-        <span>Учебный проект · Growing Landing</span>
+        <span>Учебный проект · Growing Landing · Загрузок страницы в этой вкладке: <strong id="visit-counter">1</strong></span>
         <a href="#top">Наверх ↑</a>
     </div>
 </footer>

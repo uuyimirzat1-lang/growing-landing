@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Web Storage — Лабораторная №14</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .lab-test { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
+        .lab-test .warning { padding: 1rem; border-radius: .8rem; background: #fff4e5; color: #8a4b00; font-weight: 600; }
+        .lab-test .buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0; }
+        .lab-test button { padding: .65rem 1rem; border: 1px solid var(--accent); border-radius: .6rem; background: transparent; color: var(--accent); font-weight: 700; cursor: pointer; }
+        .lab-test button:hover { background: var(--accent); color: #fff; }
+        .lab-test button.danger { border-color: #e03131; color: #e03131; }
+        .lab-test button.danger:hover { background: #e03131; color: #fff; }
+        .lab-test pre { min-height: 14rem; max-height: 24rem; overflow: auto; padding: 1rem; border-radius: .8rem; background: #1f1e32; color: #e8e6ff; font-size: .85rem; white-space: pre-wrap; }
+    </style>
+    <script src="js/storage-test.js" defer></script>
+</head>
+<body>
+<main class="lab-test">
+    <h1>Тест Web Storage</h1>
+    <p>Лабораторная №14, задание 02. Проверка <code>setItem</code>, <code>getItem</code>,
+        <code>key</code>, <code>length</code>, <code>removeItem</code> и <code>clear</code>.</p>
+
+    <p class="warning">⚠ <code>clear()</code> удаляет ВСЕ ключи текущего origin, включая тему,
+        фильтры, избранное и черновик сайта. Откройте эту страницу на отдельном origin
+        (например, на другом порту: <code>python -m http.server 5501</code>), а не там,
+        где открыт основной сайт.</p>
+
+    <p>Origin страницы: <strong id="origin"></strong></p>
+
+    <div class="buttons">
+        <button type="button" id="btn-set">setItem("demo", "42")</button>
+        <button type="button" id="btn-get">getItem("demo")</button>
+        <button type="button" id="btn-missing">getItem("нет-такого")</button>
+        <button type="button" id="btn-key">key(0)</button>
+        <button type="button" id="btn-length">length</button>
+        <button type="button" id="btn-remove">removeItem("demo")</button>
+        <button type="button" id="btn-dump">Показать все ключи</button>
+        <button type="button" id="btn-clear" class="danger">clear()</button>
+    </div>
+
+    <pre id="log" aria-live="polite"></pre>
+</main>
+</body>
+</html>

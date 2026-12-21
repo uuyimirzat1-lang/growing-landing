@@ -328,16 +328,50 @@ renderServices(developer.services);
 // 10 //
 
 // 11// 
+// ===== Лаб. №14: безопасная работа с Web Storage =====
+// Обёртки с try/catch: повреждённый JSON или запрет на Storage не ломают сайт.
+const store = {
+  get(key, storage = localStorage) {
+    try { return storage.getItem(key); } catch (err) { return null; }
+  },
+  set(key, value, storage = localStorage) {
+    try { storage.setItem(key, value); }
+    catch (err) { console.warn(`Не удалось сохранить "${key}":`, err.message); }
+  },
+  remove(key, storage = localStorage) {
+    try { storage.removeItem(key); } catch (err) { /* ничего */ }
+  },
+  getJSON(key, fallback, storage = localStorage) {
+    try {
+      const raw = storage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (err) {
+      console.warn(`Повреждённые данные "${key}":`, err.message);
+      return fallback;
+    }
+  },
+  setJSON(key, value, storage = localStorage) {
+    this.set(key, JSON.stringify(value), storage);
+  }
+};
+
+// Лаб. №14, задание 03: тема сохраняется в localStorage
 const themeBtn = document.querySelector(".theme-toggle");
 console.log(themeBtn);
-themeBtn.addEventListener("click", (event) => {
-  console.log(event.type, event.target);
-  document.body.classList.toggle("dark");
 
-  const isDark = document.body.classList.contains("dark");
-  themeBtn.textContent = isDark ? "☀" : "☾";
-  themeBtn.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
-  themeBtn.setAttribute("aria-pressed", String(isDark));
+function applyTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-label", dark ? "Включить светлую тему" : "Включить тёмную тему");
+  themeBtn.setAttribute("aria-pressed", String(dark));
+}
+
+applyTheme(store.get("theme") === "dark");
+
+themeBtn.addEventListener("click", () => {
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+  store.set("theme", dark ? "dark" : "light");
 });
 
 const faqQuestions = document.querySelectorAll(".faq-question");
@@ -419,6 +453,31 @@ document.querySelector("#prev-review").addEventListener("click", prevSlide);
 document.querySelector("#next-review").addEventListener("click", nextSlide);
 
 renderSlide();
+
+// Лаб. №14, задания 09–10: автоматическая смена отзывов каждые 5 секунд
+const slider = document.querySelector(".reviews-slider");
+const SLIDER_DELAY = 5000;
+let intervalId = null;
+
+function startSlider() {
+  if (intervalId !== null) return;      // второй интервал не создаём
+  intervalId = setInterval(nextSlide, SLIDER_DELAY);
+}
+
+function stopSlider() {
+  clearInterval(intervalId);
+  intervalId = null;                     // clearInterval сам ID не сбрасывает
+}
+
+slider.addEventListener("mouseenter", stopSlider);
+slider.addEventListener("mouseleave", startSlider);
+// То же для клавиатуры: пока фокус на кнопках отзывов, слайды не переключаются
+slider.addEventListener("focusin", stopSlider);
+slider.addEventListener("focusout", (event) => {
+  if (!slider.contains(event.relatedTarget)) startSlider();
+});
+
+startSlider();
 
 
 // 12
@@ -567,10 +626,18 @@ console.log("Есть проекты с React:", hasReact);
 const hasAngular = projects.some(p => p.technologies.includes("Angular"));
 console.log("Есть проекты с Angular:", hasAngular); 
 
+// Лаб. №14, задание 01: JSON.stringify() / JSON.parse()
+const jsonProjects = JSON.stringify(projects);
+const restoredProjects = JSON.parse(jsonProjects);
+console.log("JSON:", typeof jsonProjects, "→", typeof restoredProjects);
+console.log("Было проектов:", projects.length, "стало:", restoredProjects.length);
+console.log("Копия — другой объект:", restoredProjects !== projects);
+
 
 function createProjectCard(project) {
     const card = document.createElement("article");
     card.classList.add("project-card");
+    card.dataset.id = project.id;
 
     const imageWrapper = document.createElement("div");
     imageWrapper.classList.add("project-image-wrapper");
@@ -591,6 +658,17 @@ function createProjectCard(project) {
 
     imageWrapper.appendChild(img);
     imageWrapper.appendChild(categoryBadge);
+
+    // Лаб. №14, задание 07: кнопка «Избранное»
+    const isFavorite = favorites.includes(project.id);
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.classList.add("favorite-btn");
+    heart.textContent = isFavorite ? "♥" : "♡";
+    heart.setAttribute("aria-pressed", String(isFavorite));
+    heart.setAttribute("aria-label", "Избранное: " + project.title);
+    heart.addEventListener("click", () => toggleFavorite(project.id));
+    imageWrapper.appendChild(heart);
 
     const content = document.createElement("div");
     content.classList.add("project-content");
@@ -701,6 +779,41 @@ let sortBy = "default";
 let limit = 4;
 let query = "";
 
+// Лаб. №14: избранное хранит только ID проектов
+let favorites = store.getJSON("favorites", []);
+if (!Array.isArray(favorites)) favorites = [];
+favorites = favorites.filter(id => projects.some(p => p.id === id)); // отбрасываем мусор
+let onlyFavorites = false;
+
+function saveFavorites() {
+    store.setJSON("favorites", favorites);
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+    } else {
+        favorites.push(id);
+    }
+    saveFavorites();
+    updateProjects();
+
+    // Карточки перерисованы: возвращаем фокус на то же сердечко (для клавиатуры)
+    const heart = document.querySelector(`.project-card[data-id="${id}"] .favorite-btn`);
+    if (heart) heart.focus();
+}
+
+function filterFavorites(items) {
+    return onlyFavorites
+        ? items.filter(p => favorites.includes(p.id))
+        : items;
+}
+
+// Лаб. №14, задание 04: фильтры сохраняются одним объектом
+function saveFilters() {
+    store.setJSON("filters", { category, technology, sortBy });
+}
+
 function updateCounter(count) {
     const counter = document.getElementById("count");
     const shown = Math.min(count, limit);
@@ -714,6 +827,10 @@ function updateEmptyState(filteredProjects) {
 
     const isEmpty = filteredProjects.length === 0;
     emptyState.classList.toggle("hidden", !isEmpty);
+    emptyState.querySelector("p").textContent =
+        onlyFavorites && favorites.length === 0
+            ? "В избранном пока пусто: нажмите ♡ на карточке проекта."
+            : "Проекты не найдены.";
 
     showMoreBtn.classList.toggle("hidden", limit >= filteredProjects.length);
 }
@@ -744,10 +861,19 @@ function updateProjects() {
     let result = searchProjects(projects, query);    
     result = filterProjects(result, category);        
     result = filterByTechnology(result, technology);  
+    result = filterFavorites(result);                 // Лаб. №14, задание 08
     result = sortProjects(result, sortBy);            
     renderProjects(result, limit);                    
     updateCounter(result.length);                     
     updateEmptyState(result);                          
+    updateFavoritesUI();
+}
+
+// Счётчик всех избранных ID и состояние кнопки-фильтра
+function updateFavoritesUI() {
+    favoritesCount.textContent = favorites.length;
+    favoritesBtn.classList.toggle("is-selected", onlyFavorites);
+    favoritesBtn.setAttribute("aria-pressed", String(onlyFavorites));
 }
 
 
@@ -757,6 +883,21 @@ const sortSelect = document.getElementById("sort");
 const showMoreBtn = document.getElementById("show-more");
 const searchInput = document.getElementById("project-search1");
 const clearSearchBtn = document.getElementById("clear-search1");
+const favoritesBtn = document.getElementById("favorites-filter");
+const favoritesCount = document.getElementById("favorites-count");
+
+// Лаб. №14, задание 11: универсальный debounce (Rest + Spread)
+function debounce(fn, delay = 300) {
+    let timerId;
+    const debounced = (...args) => {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => fn(...args), delay);
+    };
+    debounced.cancel = () => clearTimeout(timerId);
+    return debounced;
+}
+// Создаём один раз, а не при каждом input
+const delayedUpdate = debounce(updateProjects, 300);
 
 
 categoryBtns.forEach(btn => {
@@ -765,6 +906,7 @@ categoryBtns.forEach(btn => {
         btn.classList.add("is-selected");
         category = btn.dataset.category;
         limit = 4;
+        saveFilters();
         updateProjects();
     });
 });
@@ -772,31 +914,68 @@ categoryBtns.forEach(btn => {
 techSelect.addEventListener("change", () => {
     technology = techSelect.value;
     limit = 4;
+    saveFilters();
     updateProjects();
 });
 
 sortSelect.addEventListener("change", () => {
     sortBy = sortSelect.value;
     limit = 4;
+    saveFilters();
     updateProjects();
 });
 
+// Задание 11: query обновляем сразу, откладываем только рендер
 searchInput.addEventListener("input", () => {
     query = searchInput.value;
     limit = 4;
-    updateProjects();
+    if (query.trim() === "") {
+        delayedUpdate.cancel();
+        updateProjects();          // очистка поля — результаты сразу
+    } else {
+        delayedUpdate();
+    }
 });
 
 clearSearchBtn.addEventListener("click", () => {
     searchInput.value = "";
     query = "";
     limit = 4;
+    delayedUpdate.cancel();
     updateProjects(); 
     searchInput.focus();
 });
 
+// Задание 08: режим «только избранное»
+favoritesBtn.addEventListener("click", () => {
+    onlyFavorites = !onlyFavorites;
+    limit = 4;
+    updateProjects();
+});
+
 showMoreBtn.addEventListener("click", showMore);
 
+// Задание 04: восстановление фильтров (только допустимые значения)
+function restoreFilters() {
+    const stored = store.getJSON("filters", {});
+    const saved = stored && typeof stored === "object" ? stored : {};
+
+    const categories = [...categoryBtns].map(btn => btn.dataset.category);
+    const technologies = [...techSelect.options].map(opt => opt.value);
+    const sorts = [...sortSelect.options].map(opt => opt.value);
+
+    category = categories.includes(saved.category) ? saved.category : category;
+    technology = technologies.includes(saved.technology) ? saved.technology : technology;
+    sortBy = sorts.includes(saved.sortBy) ? saved.sortBy : sortBy;
+
+    // Интерфейс должен совпадать с State
+    categoryBtns.forEach(btn =>
+        btn.classList.toggle("is-selected", btn.dataset.category === category));
+    techSelect.value = technology;
+    sortSelect.value = sortBy;
+}
+
+restoreFilters();
 updateProjects();
 
 console.log("Поиск 'react':", searchProjects(projects, " REACT ").map(p => p.title));
@@ -952,30 +1131,100 @@ agreeInput.addEventListener("change", validateAgreement);
 contactForm.addEventListener("input", () => {
     formFeedback.textContent = "";
     formFeedback.classList.remove("success", "error");
+    if (!sending) hideStatus();
 });
 
 
 let lastAutoMessage = ""; 
 
-contactForm.addEventListener("submit", (event) => {
-    event.preventDefault(); 
+// ===== Лаб. №14, задание 05: черновик сообщения =====
+messageInput.value = store.get("draft") ?? "";
+updateMessageLength();
+messageInput.addEventListener("input", () => {
+    store.set("draft", messageInput.value);
+});
 
-    
-    const isName = validateName();
-    const isEmail = validateEmail();
-    const isPhone = validatePhone();
-    const isService = validateService();
-    const isMessage = validateMessage();
-    const isAgree = validateAgreement();
+// ===== Лаб. №14, задание 14: состояния интерфейса формы =====
+const formStatus = document.getElementById("form-status");
+const statusSpinner = formStatus.querySelector(".spinner");
+const statusText = document.getElementById("status-text");
+const sendBtn = document.getElementById("send-btn");
 
-    if (!(isName && isEmail && isPhone && isService && isMessage && isAgree)) {
+function setState(type, message = "") {
+    formStatus.classList.remove("loading", "success", "error");
+    formStatus.classList.add(type);
+    formStatus.hidden = false;
+    statusSpinner.hidden = type !== "loading";
+    statusText.textContent = message;
+    sendBtn.disabled = type === "loading";
+}
+
+function hideStatus() {
+    formStatus.hidden = true;
+    formStatus.classList.remove("loading", "success", "error");
+    statusText.textContent = "";
+}
+
+// Блокировка полей на время «отправки» (FormData собирается ДО неё)
+function setFormLocked(locked) {
+    for (const element of contactForm.elements) {
+        element.disabled = locked;
+    }
+}
+
+function clearValidation() {
+    clearResult(nameInput, nameError);
+    clearResult(emailInput, emailError);
+    clearResult(phoneInput, phoneError);
+    clearResult(serviceSelect, serviceError);
+    clearResult(messageInput, messageError);
+    clearResult(agreeInput, agreeError);
+}
+
+// ===== Лаб. №14, задание 12: Promise =====
+// Для проверки на защите: true — всегда успех, false — всегда ошибка,
+// null — случайно (≈70% успеха).
+const FORCE_RESULT = null;
+
+function sendForm(success = true) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (success) resolve("Заявка принята!");
+            else reject(new Error("Ошибка отправки"));
+        }, 2000);
+    });
+}
+
+// Проверка обоих сценариев (результат — в консоли)
+sendForm(true)
+    .then(msg => console.log("sendForm(true):", msg))
+    .catch(err => console.log("sendForm(true) ошибка:", err.message))
+    .finally(() => console.log("sendForm(true): завершено"));
+sendForm(false)
+    .then(msg => console.log("sendForm(false):", msg))
+    .catch(err => console.log("sendForm(false):", err.message))
+    .finally(() => console.log("sendForm(false): завершено"));
+
+// ===== Задание 13: асинхронная отправка =====
+let sending = false;
+
+contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (sending) return;                 // защита от повторного submit
+
+    // Шесть проверок лабораторной №13 (без ранних выходов — подсветим все поля)
+    const checks = [validateName(), validateEmail(), validatePhone(),
+        validateService(), validateMessage(), validateAgreement()];
+
+    if (!checks.every(Boolean)) {
+        hideStatus();
         formFeedback.classList.remove("success");
         formFeedback.classList.add("error");
         formFeedback.textContent = "Исправьте ошибки в форме и попробуйте снова.";
-        return; 
+        return;
     }
 
-    
+    // FormData — до блокировки полей (отключённые поля в неё не попадают)
     const data = Object.fromEntries(new FormData(contactForm));
     data.name = data.name.trim();
     data.email = data.email.trim();
@@ -984,21 +1233,29 @@ contactForm.addEventListener("submit", (event) => {
     data.agree = agreeInput.checked;
     console.log("Данные формы (тестовые, без сервера):", data);
 
-   
-    formFeedback.classList.remove("error");
-    formFeedback.classList.add("success");
-    formFeedback.textContent = `Спасибо, ${data.name}! Заявка принята (локально, без отправки на сервер).`;
+    sending = true;
+    formFeedback.textContent = "";
+    formFeedback.classList.remove("success", "error");
+    setState("loading", "Отправляем...");
+    setFormLocked(true);
 
-    
-    contactForm.reset();
-    clearResult(nameInput, nameError);
-    clearResult(emailInput, emailError);
-    clearResult(phoneInput, phoneError);
-    clearResult(serviceSelect, serviceError);
-    clearResult(messageInput, messageError);
-    clearResult(agreeInput, agreeError);
-    updateMessageLength();
-    lastAutoMessage = "";
+    try {
+        const result = await sendForm(FORCE_RESULT ?? Math.random() > 0.3);
+
+        contactForm.reset();
+        clearValidation();
+        updateMessageLength();
+        lastAutoMessage = "";
+        store.remove("draft");           // черновик удаляем только при успехе
+        setState("success", `Спасибо, ${data.name}! ${result}`);
+    } catch (err) {
+        // Данные и черновик сохраняются, повторная отправка возможна
+        setState("error", err.message + ". Данные сохранены — попробуйте ещё раз.");
+    } finally {
+        sending = false;
+        setFormLocked(false);
+        sendBtn.disabled = false;
+    }
 });
 
 
@@ -1019,4 +1276,10 @@ function orderService(button) {
     nameInput.focus({ preventScroll: true });
 }
 
-console.log("Лабораторная №13: форма и поиск подключены");
+// ===== Лаб. №14, задание 06: счётчик загрузок в текущей вкладке (sessionStorage) =====
+const visits = (Number(store.get("visits", sessionStorage)) || 0) + 1;
+store.set("visits", String(visits), sessionStorage);
+document.getElementById("visit-counter").textContent = visits;
+console.log("Загрузок страницы в этой вкладке:", visits);
+
+console.log("Лабораторная №14: Storage, таймеры и асинхронность подключены");
