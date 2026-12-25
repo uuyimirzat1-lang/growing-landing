@@ -355,25 +355,6 @@ const store = {
   }
 };
 
-// Лаб. №14, задание 03: тема сохраняется в localStorage
-const themeBtn = document.querySelector(".theme-toggle");
-console.log(themeBtn);
-
-function applyTheme(dark) {
-  document.body.classList.toggle("dark", dark);
-  themeBtn.textContent = dark ? "☀" : "☾";
-  themeBtn.setAttribute("aria-label", dark ? "Включить светлую тему" : "Включить тёмную тему");
-  themeBtn.setAttribute("aria-pressed", String(dark));
-}
-
-applyTheme(store.get("theme") === "dark");
-
-themeBtn.addEventListener("click", () => {
-  const dark = !document.body.classList.contains("dark");
-  applyTheme(dark);
-  store.set("theme", dark ? "dark" : "light");
-});
-
 const faqQuestions = document.querySelectorAll(".faq-question");
 console.log(faqQuestions.length);
 for(const question of faqQuestions) {

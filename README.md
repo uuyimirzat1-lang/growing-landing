@@ -14,7 +14,7 @@
 |---|-------------|-----|
 | 01 | `JSON.stringify` / `JSON.parse` для массива `projects`, сравнение типов и длины (см. консоль) | `js/script.js` |
 | 02 | Тест всех методов `localStorage`, включая `clear()`, на отдельной странице | `storage-test.html`, `js/storage-test.js` |
-| 03 | Тема сохраняется в `localStorage`; иконка и `aria-pressed` восстанавливаются | `js/script.js` |
+| 03 | Тема сохраняется в `localStorage`; переключатель и `aria-pressed` работают и восстанавливаются на обеих страницах | `js/theme.js`, `index.html`, `about.html` |
 | 04 | Фильтры (`category`, `technology`, `sortBy`) хранятся одним JSON-объектом `filters` и восстанавливаются вместе с активной кнопкой и `select` | `js/script.js` |
 | 05 | Черновик всех полей формы (`draft`): сохраняется при вводе/изменении, восстанавливается после перезагрузки и удаляется только после успешной отправки | `js/script.js` |
 | 06 | Счётчик загрузок страницы в текущей вкладке (`sessionStorage`) в футере | `js/script.js`, `index.html` |
