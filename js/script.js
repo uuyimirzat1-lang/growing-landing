@@ -1129,20 +1129,49 @@ agreeInput.addEventListener("change", validateAgreement);
 
 
 contactForm.addEventListener("input", () => {
+    saveDraft();
     formFeedback.textContent = "";
     formFeedback.classList.remove("success", "error");
     if (!sending) hideStatus();
 });
-
+contactForm.addEventListener("change", saveDraft);
 
 let lastAutoMessage = ""; 
 
-// ===== Лаб. №14, задание 05: черновик сообщения =====
-messageInput.value = store.get("draft") ?? "";
+// ===== Лаб. №14, задание 05: черновик всей формы =====
+function saveDraft() {
+    store.setJSON("draft", {
+        name: nameInput.value,
+        email: emailInput.value,
+        phone: phoneInput.value,
+        service: serviceSelect.value,
+        message: messageInput.value,
+        agree: agreeInput.checked
+    });
+}
+
+const savedDraft = store.get("draft");
+if (savedDraft !== null) {
+    let draft;
+    try {
+        draft = JSON.parse(savedDraft);
+    } catch {
+        // Поддержка черновиков сообщения в прежнем текстовом формате.
+        draft = { message: savedDraft };
+    }
+
+    if (typeof draft === "string") {
+        messageInput.value = draft;
+    } else if (draft && typeof draft === "object" && !Array.isArray(draft)) {
+        if (typeof draft.name === "string") nameInput.value = draft.name;
+        if (typeof draft.email === "string") emailInput.value = draft.email;
+        if (typeof draft.phone === "string") phoneInput.value = draft.phone;
+        if (typeof draft.service === "string") serviceSelect.value = draft.service;
+        if (typeof draft.message === "string") messageInput.value = draft.message;
+        agreeInput.checked = draft.agree === true;
+    }
+}
 updateMessageLength();
-messageInput.addEventListener("input", () => {
-    store.set("draft", messageInput.value);
-});
 
 // ===== Лаб. №14, задание 14: состояния интерфейса формы =====
 const formStatus = document.getElementById("form-status");
@@ -1271,6 +1300,7 @@ function orderService(button) {
         updateMessageLength();
         if (messageInput.classList.contains("is-invalid")) validateMessage();
     }
+    saveDraft();
 
     contactForm.scrollIntoView({ behavior: "smooth" });
     nameInput.focus({ preventScroll: true });

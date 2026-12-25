@@ -16,7 +16,7 @@
 | 02 | Тест всех методов `localStorage`, включая `clear()`, на отдельной странице | `storage-test.html`, `js/storage-test.js` |
 | 03 | Тема сохраняется в `localStorage`; иконка и `aria-pressed` восстанавливаются | `js/script.js` |
 | 04 | Фильтры (`category`, `technology`, `sortBy`) хранятся одним JSON-объектом `filters` и восстанавливаются вместе с активной кнопкой и `select` | `js/script.js` |
-| 05 | Черновик сообщения (`draft`): сохраняется при `input`, удаляется только после успешной отправки | `js/script.js` |
+| 05 | Черновик всех полей формы (`draft`): сохраняется при вводе/изменении, восстанавливается после перезагрузки и удаляется только после успешной отправки | `js/script.js` |
 | 06 | Счётчик загрузок страницы в текущей вкладке (`sessionStorage`) в футере | `js/script.js`, `index.html` |
 | 07 | Избранное: в `localStorage` лежат только ID проектов; сердечко в `createProjectCard` | `js/script.js`, `css/styles.css` |
 | 08 | Кнопка-фильтр «Избранное» со счётчиком; работает вместе с поиском, категорией, технологией и сортировкой; Empty State; сброс `limit` до 4 | `js/script.js`, `index.html` |
@@ -47,7 +47,7 @@
 | `theme` | localStorage | `"dark"` / `"light"` |
 | `filters` | localStorage | `{ category, technology, sortBy }` |
 | `favorites` | localStorage | массив ID проектов |
-| `draft` | localStorage | текст сообщения |
+| `draft` | localStorage | JSON-объект полей формы: `name`, `email`, `phone`, `service`, `message`, `agree` |
 | `visits` | sessionStorage | число загрузок в текущей вкладке |
 
 ## История лабораторных
