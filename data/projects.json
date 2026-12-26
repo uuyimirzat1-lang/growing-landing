@@ -1,0 +1,166 @@
+[
+  {
+    "id": 1,
+    "title": "ArchiSpace",
+    "description": "Современный сайт архитектурной студии с минималистичным дизайном.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/archispace.jpg"
+  },
+  {
+    "id": 2,
+    "title": "PureSkin",
+    "description": "Сайт косметического бренда с каталогом уходовой продукции.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/pureskin.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Horizon Travel",
+    "description": "Лендинг туристической компании с направлениями для путешествий.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/horizon.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Pixel Studio",
+    "description": "Сайт креативной студии с презентацией услуг и работ.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/pixel.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Bag Boutique",
+    "description": "Интернет-магазин стильных сумок и аксессуаров.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/bags.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Book Haven",
+    "description": "Онлайн-магазин книг с удобным каталогом.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/books.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Sneaker Zone",
+    "description": "Магазин современной обуви с интерактивным интерфейсом.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/sneakers.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Femme Fashion",
+    "description": "Интернет-магазин женской одежды.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/fashion.jpg"
+  },
+  {
+    "id": 9,
+    "title": "GeoWorld",
+    "description": "Приложение для изучения географии и интересных мест мира.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/geoworld.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Weather & Style",
+    "description": "Приложение с информацией о погоде и рекомендациями.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/weather-style.jpg"
+  },
+  {
+    "id": 11,
+    "title": "TimeWise",
+    "description": "Приложение для планирования времени и задач.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/timewise.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Recipe Collection",
+    "description": "Приложение с коллекцией рецептов и блюд.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 5,
+    "year": 2024,
+    "image": "images/recipes.jpg"
+  }
+]

@@ -1,4 +1,4 @@
-const themeBtn = document.querySelector(".theme-toggle");
+let themeBtn;
 
 function readTheme() {
   try {
@@ -24,10 +24,13 @@ function applyTheme(dark) {
   themeBtn.setAttribute("aria-pressed", String(dark));
 }
 
-applyTheme(readTheme() === "dark");
-
-themeBtn.addEventListener("click", () => {
-  const dark = !document.body.classList.contains("dark");
-  applyTheme(dark);
-  saveTheme(dark ? "dark" : "light");
-});
+export function initTheme() {
+  themeBtn = document.querySelector(".theme-toggle");
+  applyTheme(readTheme() === "dark");
+  
+  themeBtn.addEventListener("click", () => {
+    const dark = !document.body.classList.contains("dark");
+    applyTheme(dark);
+    saveTheme(dark ? "dark" : "light");
+  });
+}

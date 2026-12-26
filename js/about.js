@@ -1,3 +1,6 @@
+import { initTheme } from "./theme.js";
+initTheme();
+
 console.log('Growing Landing: JavaScript подключён');
 
 const fullName = 'Мирзат Сатарова';

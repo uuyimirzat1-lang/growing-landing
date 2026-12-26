@@ -6,8 +6,7 @@
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/theme.js" defer></script>
-    <script src="js/script.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
 </head>
 <body>
 
@@ -26,6 +25,7 @@
             <a href="#about">Обо мне</a>
             <a href="#services">Услуги</a>
             <a href="#projects">Проекты</a>
+            <a href="#blog">Blog</a>
             <a href="#contact">Контакты</a>
         </nav>
 
@@ -175,11 +175,13 @@
                 </div>
 
                 <p class="section-intro">
-                    Пока карточки статические. Позже будем управлять содержимым с помощью JavaScript.
+                    Карточки загружаются из JSON-файла.
                 </p>
             </div>
 
-            <div class="cards" id="services-list"></div>
+            <p class="content-status" role="status" hidden></p>
+            <button type="button" class="content-retry order-btn" hidden>Повторить</button>
+            <div class="content-body"><div class="cards" id="services-list"></div></div>
         </div>
     </section>
 
@@ -199,7 +201,10 @@
         </div>
 
 
-         <div class="project-search">
+         <p class="content-status" role="status" hidden></p>
+            <button type="button" class="content-retry order-btn" hidden>Повторить</button>
+        <div class="content-body">
+        <div class="project-search">
             <label for="project-search1">Поиск проектов:</label>
             <input type="text" id="project-search1" placeholder="Введите название проекта...">
             <button type="button" id="clear-search1" aria-label="Очистить поиск">✖️</button>
@@ -261,6 +266,7 @@
             Показать ещё
         </button>
 
+        </div>
     </section>
 
    
@@ -355,6 +361,9 @@
                 <p class="section-intro"></p>
             </div>
 
+            <p class="content-status" role="status" hidden></p>
+            <button type="button" class="content-retry order-btn" hidden>Повторить</button>
+            <div class="content-body">
             <div class="reviews-slider">
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
@@ -381,6 +390,20 @@
             </div>
             </div>
         </div>
+        </div>
+    </section>
+
+
+    <section class="section container" id="blog">
+        <div class="section-heading"><div><p class="section-label">Blog</p><h2>Свежие <em>публикации.</em></h2></div></div>
+        <div class="blog-controls">
+            <input id="blog-search" type="search" placeholder="Поиск по заголовку" aria-label="Поиск по заголовку">
+            <select id="blog-author" class="filter-select" aria-label="Автор"><option value="all">Все авторы</option></select>
+        </div>
+        <p id="blog-status" role="status" hidden></p>
+        <button id="blog-retry" type="button" class="order-btn" hidden>Повторить</button>
+        <div id="blog-list"></div>
+        <button id="blog-more" type="button" class="button button-primary" hidden>Показать ещё</button>
     </section>
 
 

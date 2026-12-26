@@ -2327,3 +2327,19 @@ body.dark .favorite-btn[aria-pressed="true"] {
     background: #3a2230;
     border-color: #7a3144;
 }
+
+/* ===== Лабораторная №15: состояния загрузки и Blog ===== */
+.content-status, #blog-status { color: var(--muted); font-weight: 700; }
+.content-retry, #blog-retry { margin-bottom: 1rem; }
+.blog-controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+#blog-search { flex: 1; min-width: 0; max-width: 22rem; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .7rem; }
+#blog-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; align-items: start; }
+.blog-card { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); overflow-wrap: anywhere; }
+.blog-card h3 { margin-top: 0; }
+.blog-card p { color: var(--muted); line-height: 1.6; }
+.blog-card .blog-author-name { color: var(--accent); font-weight: 800; }
+.blog-comment { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: .8rem; font-size: .85rem; }
+#blog-more { display: flex; margin: 2rem auto 0; }
+body.dark #blog-search, body.dark .filter-select { background: #222136; color: var(--ink); }
+@media (max-width: 60rem) { #blog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { #blog-list { grid-template-columns: 1fr; } }
